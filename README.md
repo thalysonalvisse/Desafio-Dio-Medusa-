@@ -3,7 +3,7 @@ Compreender ataques de força bruta
 
 Simulação de Ataques de Força Bruta com Medusa (Kali Linux + Metasploitable 2)
 
-Projeto prático de segurança ofensiva e defensiva em ambiente isolado, utilizando **Kali Linux** e **Medusa** contra **Metasploitable 2** (`192.168.56.101`) para simular cenários de autenticação em FTP, SMB e aplicação web (DVWA), registar falhas de execução e analisar medidas de prevenção.
+Projeto prático de segurança ofensiva e defensiva em ambiente isolado, utilizando **Kali Linux** e **Medusa** contra **Metasploitable 2** (`192.168.56.101`) para simular cenários de autenticação em FTP, SMB e aplicação web (DVWA), registrar falhas de execução e analisar medidas de prevenção.
 
  Este repositório foi desenvolvido exclusivamente para fins académicos e de avaliação prática em segurança da informação. Todos os testes foram executados em máquinas virtuais locais isoladas (rede Host-Only), sem qualquer interação com sistemas externos ou de produção.
 
@@ -53,13 +53,11 @@ Inspeção da requisição POST (username, password, Login) no DevTools em http:
 Validação de sessão autenticada na aplicação (images/05-dvwa-painel.png).
 
 Pendências, Limitações e Lições Aprendidas
-Evidência de rede no VirtualBox: O endereçamento 192.168.56.101 está presente nos testes, mas ainda falta anexar o print das definições de adaptador Host-Only das duas VMs para fechar a auditoria visual da topologia.
+Devido as atualizações do Oracle Virtual Box, o modo como faz as 2 VM's se comunicarem entre si mudou, adquiri conhecimento em como manusear e configurar a comunicação entre elas.
 
-Erro de módulo/método no Medusa HTTP: O comando registado combinou -M ftp http com parâmetros voltados a formulário (PAGE, FORM, FAIL), originando WARNING: Invalid method. A correção recomendada é isolar o módulo HTTP apropriado e validar a sintaxe da versão instalada antes de reexecutar.
+Maior parte de meu tempo foi entendendo o funcionamento de VM no qual eu não tinha muita prática, desde configuração de uma a configiração da rede.
 
-Falsos positivos em respostas web: A saída do teste HTTP exibiu múltiplos [SUCCESS] em combinações distintas. Em aplicações PHP com redirecionamento (302), cookies de sessão ou proteções de formulário, a deteção baseada apenas em string de falha pode gerar falsos positivos — exigindo confirmação manual no navegador ou ajuste de critério.
-
-Consolidação de ficheiros: Subir as wordlists em wordlists/ e manter em images/ apenas as capturas sem duplicados (removendo versões redundantes do mesmo teste).
+Vou levar pra todas as áreas que atuo a questão de segurança pois, já tinha o entendimento de que era importante, mas não sabia de como era de "fácil acesso" obter essas informações.
 
 Recomendações de Mitigação
 Gestão de credenciais: Eliminar palavras-passe padrão (msfadmin, password, 123456), impor complexidade e restringir partilhas administrativas (ADMIN$).
